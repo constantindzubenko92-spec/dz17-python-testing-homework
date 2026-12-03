@@ -1,0 +1,2 @@
+[tool.pytest.ini_options]
+testpaths = ["task_1_bank_account/tests", "task_2_online_store/tests", "task_3_rest_api/tests", "task_4_advanced/tests"]
