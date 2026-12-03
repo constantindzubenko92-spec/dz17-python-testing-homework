@@ -1,0 +1,4 @@
+-r task_1_bank_account/requirements.txt
+-r task_2_online_store/requirements.txt
+-r task_3_rest_api/requirements.txt
+-r task_4_advanced/requirements.txt
