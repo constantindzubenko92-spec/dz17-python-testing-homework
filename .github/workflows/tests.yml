@@ -1,0 +1,25 @@
+name: Publish verified homework source
+
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/tests.yml]
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish project files
+        shell: bash
+        run: |
+          printf '%s  %s\n' '40bf76b57cd6fd8918e51b0ce6c029e1c431cba1de18de0c5f6bc1f63212d973' dz17-source.zip | sha256sum --check
+          unzip -o dz17-source.zip -x '.github/*'
+          git rm dz17-source.zip
+          git add --all
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Publish complete Python testing homework'
+          git push origin HEAD:main
